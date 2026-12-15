@@ -305,6 +305,45 @@ export const menuItems = [
           'Croissants are at their best within a few hours of baking. If you take some home, warm them in a hot oven for four minutes to bring back the crisp exterior.',
         ],
       },
+      {
+        h2: 'Product Overview',
+        paragraphs: [
+          'The Butter Croissant at Brightside Bakery is a classic French pastry crafted with high-fat European-style butter, layered thin through a traditional lamination process to achieve a golden, flaky crust and a soft, airy honeycomb interior.',
+          'JANA',
+        ],
+      },
+      {
+        h2: 'Frequently Asked Questions',
+        faq: true,
+        subsections: [
+          {
+            h3: 'What makes the Brightside Bakery Butter Croissant unique?',
+            text: 'Brightside Bakery uses cultured European-style butter with an 84% butterfat content, folded by hand over a three-day period to ensure maximum flakiness and rich flavor.',
+          },
+          {
+            h3: 'Does the Butter Croissant contain any common allergens?',
+            text: 'Yes, the Butter Croissant contains wheat, milk, and eggs. It is prepared in a facility that also handles tree nuts and sesame seeds.',
+          },
+          {
+            h3: 'How should I store and reheat my croissant?',
+            text: 'Store the croissant at room temperature in a paper bag for up to 24 hours. To serve warm, heat in a preheated oven at 350°F (175°C) for 3 to 4 minutes.',
+          },
+          {
+            h3: 'Are the croissants baked fresh daily?',
+            text: 'Every Butter Croissant is baked fresh early each morning at the Brightside Bakery main kitchen.',
+          },
+        ],
+      },
+    ],
+    externalLink: {
+      lead: 'Want to learn more about this pastry? Read about the',
+      href: 'https://en.wikipedia.org/wiki/Croissant',
+      text: 'history of the croissant on Wikipedia',
+    },
+    closing: [
+      'Our classic Butter Croissant is handcrafted daily using traditional French baking techniques. We layer premium European-style butter between delicate folds of dough to create dozens of microscopic layers. As it bakes, the water inside the butter turns to steam, puffing the pastry into a golden, flaky masterpiece with a honeycomb crumb structure.',
+      'Every bite delivers a crisp outer shell that shatters gently, revealing a soft, aromatic interior rich with real butter flavor. Perfect for breakfast or an afternoon treat, this timeless pastry pairs beautifully with a hot espresso, fresh berry preserves, or savory artisan cheeses. Enjoy it warmed slightly to awaken the rich buttery aromas and flaky layers.',
+      'We source high-protein organic flour and farm-fresh dairy locally to ensure every croissant achieves the ideal balance of flavor and light texture. From our 72-hour slow fermentation process to the final hand-shaping, our bakers take pride in delivering an authentic bakery experience in every batch.',
     ],
   },
   {
@@ -340,6 +379,41 @@ export const menuItems = [
         h2: 'Serving suggestions',
         paragraphs: [
           'Enjoy one warm with a strong coffee. They also freeze well: wrap them individually and reheat in a low oven for ten minutes when the craving strikes.',
+        ],
+      },
+      {
+        h2: 'Freshly Baked Daily',
+        paragraphs: [
+          'Our Cinnamon Swirl Bun is crafted from scratch every morning using rich, buttery brioche dough. We layer each pastry with aromatic Korintje cinnamon and organic brown sugar, creating a soft center with a perfectly caramelized edge. Finished with a light vanilla bean glaze, it offers the ultimate comforting balance of spice and sweetness.',
+          'We source our dairy from local pastures to ensure every bite is tender and flavorful. Enjoy it warm alongside a hot beverage for a classic morning treat or an afternoon pick-me-up. You can also explore our full selection of freshly baked goods to find more morning favorites, or check out our savory artisanal breads for your dinner table.',
+        ],
+      },
+      {
+        h2: 'Quality Ingredients Make the Difference',
+        paragraphs: [
+          'Great baking starts with exceptional ingredients. Real butter, unbleached flour, and premium cinnamon give our buns their signature texture and rich flavor without artificial additives. Learn more about the history and culinary uses of cinnamon rolls and how this traditional pastry became a beloved bakery staple around the world.',
+        ],
+      },
+      {
+        h2: 'Frequently Asked Questions',
+        faq: true,
+        subsections: [
+          {
+            h3: 'Does the Cinnamon Swirl Bun contain nuts?',
+            text: 'No, the Cinnamon Swirl Bun is baked without nuts, though it is prepared in a facility that handles tree nuts and peanuts.',
+          },
+          {
+            h3: 'Is the Cinnamon Swirl Bun suitable for vegans?',
+            text: 'No, the traditional recipe contains dairy butter and milk, making it unsuitable for a strict vegan diet.',
+          },
+          {
+            h3: 'Can I place a bulk order for Cinnamon Swirl Buns?',
+            text: 'Yes, bulk and catering orders can be placed online or over the phone with at least 24 hours advance notice.',
+          },
+          {
+            h3: 'How should I reheat the bun at home?',
+            text: 'Reheat the bun in a preheated oven at 350°F (175°C) for 3 to 5 minutes, or microwave it for 10 to 15 seconds until warm.',
+          },
         ],
       },
     ],
