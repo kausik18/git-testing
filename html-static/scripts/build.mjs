@@ -76,7 +76,14 @@ const organizationRef = {
   logo: { '@type': 'ImageObject', url: abs('/favicon.svg') },
 };
 
-function layout({ path, title, description, socialDescription, ogType = 'website', image = 'og-default', ld = [], body, noindex = false }) {
+const organizationNode = {
+  '@type': 'Organization',
+  name: new URL(SITE_URL).hostname.replace(/\.[^.]+$/, ''),
+  url: SITE_URL.replace(/\/$/, ''),
+};
+const siteOrganization = { '@context': 'https://schema.org', ...organizationNode };
+
+function layout({ ownOrganization = false, path, title, description, socialDescription, ogType = 'website', image = 'og-default', ld = [], body, noindex = false }) {
   const desc = description ?? socialDescription;
   const imageUrl = abs(`/images/${image}.svg`);
   const head = [
@@ -98,6 +105,7 @@ function layout({ path, title, description, socialDescription, ogType = 'website
     `<meta name="twitter:title" content="${esc(title)}">`,
     `<meta name="twitter:description" content="${esc(desc)}">`,
     `<meta name="twitter:image" content="${imageUrl}">`,
+    ownOrganization ? null : jsonLd(siteOrganization),
     ...ld.map(jsonLd),
     '<script src="/js/main.js" defer></script>',
   ]
@@ -324,7 +332,7 @@ ${img(item.image, `${item.name} from Brightside Bakery`)}
 <p class="allergens"><strong>Allergens:</strong> ${esc(item.allergens)}</p>
 </div>
 </div>
-${sectionsHtml(item.sections)}${legacy}
+${sectionsHtml(item.sections)}${legacy}${(item.closing || []).map((t) => `\n<p>${esc(t)}</p>`).join('')}${item.externalLink ? `\n<p>${esc(item.externalLink.lead)} <a href="${item.externalLink.href}" rel="noopener">${esc(item.externalLink.text)}</a>.</p>` : ''}
 </article>
 <section>
 <h2>More from our menu</h2>
@@ -339,24 +347,56 @@ ${others.map((o) => `<li><a href="/menu/${o.slug}/">${esc(o.name)}</a></li>`).jo
     description: item.description,
     image: item.image,
     body,
+    ownOrganization: true,
     ld: [
       {
         '@context': 'https://schema.org',
-        '@type': 'Product',
-        name: item.name,
-        description: item.description,
-        image: abs(`/images/${item.image}.svg`),
-        sku: `BSB-${item.slug.toUpperCase()}`,
-        brand: { '@type': 'Brand', name: business.name },
-        offers: {
-          '@type': 'Offer',
-          url: abs(path),
-          price: item.price,
-          priceCurrency: 'USD',
-          availability: 'https://schema.org/InStock',
-        },
+        '@graph': [
+          { '@id': abs('/#organization'), ...organizationNode },
+          {
+            '@type': 'Product',
+            '@id': abs(`${path}#product`),
+            name: item.name,
+            description: item.description,
+            image: abs(`/images/${item.image}.svg`),
+            sku: `BSB-${item.slug.toUpperCase()}`,
+            brand: { '@type': 'Brand', name: business.name },
+            manufacturer: { '@id': abs('/#organization') },
+            offers: {
+              '@type': 'Offer',
+              url: abs(path),
+              price: item.price,
+              priceCurrency: 'USD',
+              availability: 'https://schema.org/InStock',
+            },
+          },
+          {
+            '@type': 'Article',
+            '@id': abs(`${path}#article`),
+            headline: item.name,
+            description: item.description,
+            image: abs(`/images/${item.image}.svg`),
+            datePublished: LASTMOD,
+            dateModified: LASTMOD,
+            mainEntityOfPage: abs(path),
+            about: { '@id': abs(`${path}#product`) },
+            author: { '@type': 'Organization', name: business.name, url: abs('/') },
+            publisher: { '@id': abs('/#organization') },
+          },
+          (({ '@context': _c, ...rest }) => rest)(breadcrumbLd(trail)),
+          ...item.sections
+            .filter((s) => s.faq)
+            .map((s) => ({
+              '@type': 'FAQPage',
+              mainEntity: s.subsections.map((q) => ({
+                '@type': 'Question',
+                name: q.h3,
+                acceptedAnswer: { '@type': 'Answer', text: q.text },
+              })),
+              about: { '@id': abs(`${path}#product`) },
+            })),
+        ],
       },
-      breadcrumbLd(trail),
     ],
   });
 }
