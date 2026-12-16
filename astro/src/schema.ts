@@ -26,6 +26,19 @@ export function websiteSchema(base?: URL) {
 	};
 }
 
+export function webPageSchema(
+	base: URL | undefined,
+	page: { name: string; description: string; path: string }
+) {
+	return {
+		'@context': 'https://schema.org',
+		'@type': 'WebPage',
+		name: page.name,
+		description: page.description,
+		url: abs(base, page.path)
+	};
+}
+
 export function breadcrumbSchema(base: URL | undefined, items: { name: string; path: string }[]) {
 	return {
 		'@context': 'https://schema.org',

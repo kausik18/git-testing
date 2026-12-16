@@ -1,18 +1,70 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { guides, posts, formatDate } from '../data';
-import { organizationSchema, websiteSchema } from '../schema';
+import {
+	organizationSchema,
+	websiteSchema,
+	webPageSchema,
+	breadcrumbSchema,
+	faqSchema
+} from '../schema';
+
+const title = 'Web Development Guides and Articles | DevNotes';
+const description =
+	'DevNotes publishes free, practical web development guides and articles on Git, CSS, TypeScript, accessibility and modern front-end tooling.';
+const homeFaqs = [
+	{
+		q: 'What topics do the web development guides cover?',
+		a: 'The guides cover modern JavaScript frameworks, CSS layout techniques, backend API design, database integration, and website performance auditing.'
+	},
+	{
+		q: 'Are the code snippets free to use in commercial projects?',
+		a: 'Yes, all code snippets and reference implementation examples provided in the articles can be freely adapted for personal and commercial applications.'
+	},
+	{
+		q: 'How frequently is new content published?',
+		a: 'New technical articles, practical tutorials, and framework updates are published on a weekly basis.'
+	},
+	{
+		q: 'Who writes the technical notes on DevNotes?',
+		a: 'Articles and notes are written by experienced software engineers and web developers focusing on practical, real-world development solutions.'
+	}
+];
+
+// One connected block: every node links to the others through @id.
+const strip = ({ '@context': _c, ...rest }: Record<string, any>) => rest;
+const site = Astro.site;
+const pageId = new URL('/#webpage', site).href;
+const graph = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		strip(organizationSchema(site)),
+		{ ...strip(websiteSchema(site)), '@id': new URL('/#website', site).href },
+		{
+			...strip(webPageSchema(site, { name: title, description, path: '/' })),
+			'@id': pageId,
+			isPartOf: { '@id': new URL('/#website', site).href },
+			about: { '@id': new URL('/#organization', site).href },
+			breadcrumb: { '@id': new URL('/#breadcrumb', site).href },
+			mainEntity: { '@id': new URL('/#faq', site).href }
+		},
+		{
+			...strip(breadcrumbSchema(site, [{ name: 'Home', path: '/' }])),
+			'@id': new URL('/#breadcrumb', site).href
+		},
+		{ ...strip(faqSchema(homeFaqs)), '@id': new URL('/#faq', site).href, isPartOf: { '@id': pageId } }
+	]
+};
 ---
 
 <BaseLayout
-	title="Web Development Guides and Articles | DevNotes"
-	description="DevNotes publishes free, practical web development guides and articles on Git, CSS, TypeScript, accessibility and modern front-end tooling."
-	jsonLd={[organizationSchema(Astro.site), websiteSchema(Astro.site)]}
+	title={title}
+	description={description}
+	jsonLd={[graph]}
 >
 	<h1>Clear, practical notes for web developers</h1>
 	<p class="lead">
-		In-depth guides and honest articles written by working developers, reviewed for accuracy and
-		kept up to date.
+		Guides and honest articles by working developers. We check them. We keep them current.
 	</p>
 	<img
 		class="feature-img"
@@ -25,16 +77,50 @@ import { organizationSchema, websiteSchema } from '../schema';
 	<section class="prose">
 		<h2>What you will find here</h2>
 		<p>
-			DevNotes started as a shared notebook between three developers who were tired of outdated
-			tutorials and copy-pasted answers. Today it is an independent publication with two kinds of
-			content. Our documentation guides are long-lived references that explain a technology from the
-			ground up, with runnable examples and clear explanations of why things work the way they do.
-			Our blog articles are shorter and more opinionated, covering lessons from real projects,
+			DevNotes began as a shared notebook between three developers. They were tired of old
+			tutorials and copied answers. Now it is an independent site with two kinds of content. Our
+			guides are long-lived references. They teach a topic from the start. They have examples you
+			can run. Our blog posts are short. They share lessons from real projects. They cover
 			architecture decisions and the trade-offs behind them.
 		</p>
 		<p>
-			Everything is free to read, every code sample is MIT licensed, and every guide is reviewed at
-			least twice a year so you are never learning yesterday's best practice.
+			Everything is free to read. Every code sample is MIT licensed. We review each guide at least
+			twice a year. You never learn yesterday's best practice.
+		</p>
+	</section>
+
+	<section class="prose">
+		<h2>Web Development Resources and Guides</h2>
+		<p>
+			DevNotes provides practical tutorials, code snippets, and reference guides covering modern
+			front-end frameworks, server-side programming, database design, and web performance
+			optimization.
+		</p>
+		<h2>Frequently Asked Questions</h2>
+		{
+			homeFaqs.map((f) => (
+				<>
+					<h3>{f.q}</h3>
+					<p>{f.a}</p>
+				</>
+			))
+		}
+		<p>
+			Modern web development moves fast, but core principles remain constant. Building reliable web
+			applications requires clean code, smart semantic markup, and steady performance tuning.
+			Whether you work with modern JavaScript frameworks or standard HTML and CSS, mastering the
+			basics helps you create better software for everyone.
+		</p>
+		<p>
+			Good project structure makes your codebase easy to read and maintain. When you divide your
+			logic into clear components, testing and fixing bugs becomes much simpler. Using consistent
+			code patterns and clear inline documentation helps your entire team work together without
+			friction.
+		</p>
+		<p>
+			Speed and performance should always be top priorities in your workflow. Fast loading pages
+			keep users happy and engaged on your site. You can achieve great performance by optimizing
+			images, reducing heavy script files, and using modern browser features efficiently.
 		</p>
 	</section>
 
