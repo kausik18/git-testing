@@ -7,9 +7,64 @@
     <!-- Defaults for non-JS crawlers. Removed on boot; each route then sets its own head tags. -->
     <title data-default-head>PixelForge Design Agency | Brand &amp; Web Design Studio</title>
     <meta data-default-head name="description" content="PixelForge is an independent design agency crafting brand identities, websites and product interfaces for ambitious growing businesses." />
+    <meta data-default-head property="og:type" content="website" />
+    <meta data-default-head property="og:site_name" content="PixelForge Design Agency" />
+    <meta data-default-head property="og:title" content="PixelForge Design Agency | Brand &amp; Web Design Studio" />
+    <meta data-default-head property="og:description" content="PixelForge is an independent design agency crafting brand identities, websites and product interfaces for ambitious growing businesses." />
+    <meta data-default-head property="og:image" content="https://seo-test-react-vite.vercel.app/images/og-default.svg" />
+    <meta data-default-head name="twitter:card" content="summary_large_image" />
+    <meta data-default-head name="twitter:description" content="PixelForge is an independent design agency crafting brand identities, websites and product interfaces for ambitious growing businesses." />
+    <script data-default-head type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "PixelForge Design Agency",
+        "isPartOf": { "@type": "WebSite", "name": "PixelForge Design Agency", "url": "https://seo-test-react-vite.vercel.app/" }
+      }
+    </script>
+    <script data-default-head type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "PixelForge Design Agency",
+        "url": "https://seo-test-react-vite.vercel.app/",
+        "logo": "https://seo-test-react-vite.vercel.app/favicon.svg"
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- Static content for non-JS crawlers. Replaced when React mounts. -->
+    <div id="root"><a class="skip-link" href="#main">Skip to main content</a><header><nav aria-label="Main"><a href="/">PixelForge</a> <a href="/about">About</a> <a href="/services">Services</a> <a href="/blog">Blog</a> <a href="/contact">Contact</a></nav></header><main id="main">
+      <h1>PixelForge Creative Design Agency</h1>
+      <img src="/images/hero.svg" alt="Illustration of a designer arranging colour swatches and website wireframes on a large screen" width="1200" height="630" />
+      <section>
+        <h2>Elevate Your Brand with PixelForge</h2>
+        <p>At PixelForge, we craft compelling visual identities and high-performing websites designed to help modern businesses stand out. Our dedicated team of strategic thinkers and digital craftsmen collaborates closely with startups and established enterprises to transform their online presence. We focus on combining strategic brand positioning with intuitive user experiences that convert casual visitors into loyal customers.</p>
+        <p>kaushik is intelligent person.</p>
+        <p>Every successful project begins with a deep dive into your business goals, target audience, and market landscape. From comprehensive visual identity systems to custom digital platforms, we deliver tailored solutions that drive real business growth. Learn more about our approach on our <a href="/about">about our studio page</a> or view our latest work in our <a href="/services">featured design portfolio</a>.</p>
+      </section>
+      <section>
+        <h2>Our Core Design Services</h2>
+        <p>We provide end-to-end design and development capabilities to cover every touchpoint of your digital footprint. Whether you need a complete brand overhaul or a modern web platform built for high engagement, our experts handle every detail with precision and creativity.</p>
+        <ul>
+          <li><strong>Brand Strategy &amp; Identity:</strong> Complete visual systems, logo design, brand guidelines, and strategic messaging frameworks.</li>
+          <li><strong>Custom Web Design:</strong> Responsive, accessible design crafted to deliver seamless experiences across desktop, tablet, and mobile devices.</li>
+          <li><strong>UX/UI Design:</strong> User research, interactive wireframing, and interface design engineered to optimize user flow and conversion rates.</li>
+        </ul>
+        <p>Modern digital experiences demand absolute precision and performance. To ensure our websites deliver exceptional user experiences, we build according to the latest <a href="https://www.w3.org/WAI/standards-guidelines/wcag/" rel="noopener noreferrer">W3C Web Content Accessibility Guidelines</a>, creating digital spaces that are inclusive, fast, and scalable for every user.</p>
+      </section>
+      <section>
+        <h2>PixelForge Creative Design Agency Overview</h2>
+        <p>PixelForge Design Agency specializes in comprehensive brand strategy, custom website development, and digital product design for growing businesses.</p>
+        <h3>Key Information</h3>
+        <ul>
+          <li><strong>Core Capabilities:</strong> PixelForge provides brand identity design, web design, user experience (UX) optimization, and custom front-end development.</li>
+          <li><strong>Primary Service Area:</strong> PixelForge delivers digital design and web development solutions to global clients across tech, e-commerce, and professional services sectors.</li>
+          <li><strong>Design Methodology:</strong> The agency utilizes a research-driven, user-centered design process focused on business growth and measurable conversion metrics.</li>
+          <li><strong>Deliverables:</strong> PixelForge produces complete brand design systems, responsive websites, mobile application interfaces, and digital marketing assets.</li>
+        </ul>
+      </section>
+    </main><footer><nav aria-label="Footer"><a href="/privacy">Privacy</a> <a href="/faq">FAQ</a></nav></footer></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
